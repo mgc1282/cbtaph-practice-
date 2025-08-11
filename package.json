@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "adv-locator": "npx playwright test tests/adv-locator.spec.ts"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mgc1282/cbtaph-playwright-practice.git"
