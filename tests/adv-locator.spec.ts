@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('Should show Pokemon data in table', async ({ page }) => {
+test('Should show Pokemon data in table', async ({ page }) => {
     await page.goto('https://labs.testautomationph.com/table');
 
     // Get the first row of the table
