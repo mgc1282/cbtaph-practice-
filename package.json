@@ -8,6 +8,7 @@
     "login-test-headless": "npx playwright test tests/login.spec.ts --headed",
     "login-test-headless-chromium": "npx playwright test tests/login.spec.ts --headed --browser=chromium",
     "login-test-trace": "npx playwright test tests/login.spec.ts --trace on",
+    "assertion-test-trace": "npx playwright test tests/assertion.spec.ts --trace on",
     "adv-locator": "npx playwright test tests/adv-locator.spec.ts",
     "visual-test-snapshots": "npx playwright test tests/toHaveScreenshot.spec.ts --update-snapshots"
   },
