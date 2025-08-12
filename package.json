@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "adv-locator": "npx playwright test tests/adv-locator.spec.ts"
+    "adv-locator": "npx playwright test tests/adv-locator.spec.ts",
+    "visual-test-snapshots": "npx playwright test tests/toHaveScreenshot.spec.ts --update-snapshots"
   },
   "repository": {
     "type": "git",
