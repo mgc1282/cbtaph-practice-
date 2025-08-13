@@ -6,8 +6,7 @@
   "scripts": {
     "codegen-automation": "npx playwright codegen https://www.automationexercise.com/",
     "codegen-saucedemo": "npx playwright codegen https://www.saucedemo.com/",
-    "test": "npx playwright test",
-    "test-headless": "npx playwright test --headed",
+    "test": "npx playwright test tests/grouping-hooks-steps.spec.ts",
     "test-headless-chromium": "npx playwright test --headed --browser=chromium",
     "test-trace": "npx playwright test --trace on",
     "login-test": "npx playwright test tests/login.spec.ts",
