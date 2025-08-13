@@ -1,4 +1,4 @@
-name: Session 11 Playwright Trace Viewer and CI in Automation Exercise
+name: Session 12  Playwright Test Grouping, Hooks, Steps, Annotations, Tagging
 on:
   push:
     branches: [ main, master ]
@@ -19,7 +19,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npm run login-test-trace
+      run: npm run assertion-test-ui
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

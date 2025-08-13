@@ -22,7 +22,7 @@ test.describe('Automation Exercise - Login', () => {
 
     // Assertions - password field
     await expect(passwordField).toBeVisible();
-    await passwordField.fill('test123'); // 
+    await passwordField.fill('test123');  
     await expect(passwordField).toHaveValue('test123');
 
     // Click login
