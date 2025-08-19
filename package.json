@@ -38,6 +38,9 @@
     "test": "tests"
   },
   "dependencies": {
+    "chrome-launcher": "^1.2.0",
+    "js-yaml": "^4.1.0",
+    "lighthouse": "^12.8.1",
     "playwright": "^1.54.2",
     "playwright-core": "^1.54.2",
     "undici-types": "^7.10.0"

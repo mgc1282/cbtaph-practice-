@@ -1,4 +1,4 @@
-name: Session 12  Playwright Test Grouping, Hooks, Steps, Annotations, Tagging
+name: Session 12  Playwright Test 2
 on:
   push:
     branches: [ main, master ]
