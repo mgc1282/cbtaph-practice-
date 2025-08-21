@@ -1,21 +1,24 @@
 {
-  "name": "cbtaph-playwright-practice",
+  "name": "saucedemo-playwright",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "api-test": "npx playwright test tests/api.spec.ts",
+    "api-test-project": "npx playwright test tests/api.spec.ts --project=api",
+    "auth-setup": "npx playwright test tests/saucedemo/auth.setup.ts --project=setup",
+    "auth-test": "npx playwright test tests/saucedemo/auth.setup.ts",
+    "e2e-test": "npx playwright test tests/saucedemo/e2e.spec.ts --project=chromium",
+    "e2e-test-project": "npx playwright test tests/saucedemo/e2e.spec.ts --project e2e",
     "codegen-automation": "npx playwright codegen https://www.automationexercise.com/",
     "codegen-saucedemo": "npx playwright codegen https://www.saucedemo.com/",
-    "test": "npx playwright test tests/grouping-hooks-steps.spec.ts",
-    "test-headless-chromium": "npx playwright test --headed --browser=chromium",
-    "test-trace": "npx playwright test --trace on",
     "login-test": "npx playwright test tests/login.spec.ts",
     "login-test-headless": "npx playwright test tests/login.spec.ts --headed",
-    "login-test-headless-chromium": "npx playwright test tests/login.spec.ts --headed --browser=chromium",
-    "login-test-trace": "npx playwright test tests/traceviewer.spec.ts --trace on",
-    "assertion-test-trace": "npx playwright test tests/grouping-hooks-steps.spec.ts --trace on headed",
-    "assertion-test-ui": "npx playwright test tests/grouping-hooks-steps.spec.ts --ui headed",
-    "adv-locator": "npx playwright test tests/adv-locator.spec.ts",
+    "login-test-trace": "npx playwright test tests/login.spec.ts --trace on",
+    "report": "npx playwright show-report",
+    "test": "npx playwright test",
+    "test-headless-chromium": "npx playwright test --headed --browser=chromium",
+    "test-trace": "npx playwright test --trace on",
     "visual-test-snapshots": "npx playwright test tests/toHaveScreenshot.spec.ts --update-snapshots"
   },
   "repository": {
@@ -31,8 +34,10 @@
   },
   "homepage": "https://github.com/mgc1282/cbtaph-playwright-practice#readme",
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
-    "@types/node": "^24.2.1"
+    "@playwright/test": "^1.55.0",
+    "@types/dotenv": "^6.1.1",
+    "@types/node": "^24.2.1",
+    "dotenv": "^17.2.1"
   },
   "directories": {
     "test": "tests"
