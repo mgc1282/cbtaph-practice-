@@ -17,6 +17,7 @@ test ("Should be able to add item - Back Pack & Bike Light to  Cart", async ({ p
 
     await expect (page.locator ('[data-test="item-0-title-link"]')).toHaveText(/Sauce Labs Bike Light/);
     await expect (page.locator ('[data-test="item-4-title-link"]')).toHaveText(/Sauce Labs Backpack/);
+
 });
 // Test to check if the cart page is visible after adding items
 test ("Should be able to add item to cart and view the cart page", async ({ page }) => {
@@ -37,3 +38,4 @@ test ("Should be able to visit Empty Cart Page & Navigate to All Items", async (
 
     await page.waitForURL ("/inventory.html");
 });
+//

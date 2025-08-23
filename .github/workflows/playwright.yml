@@ -1,4 +1,4 @@
-name: Practice Auth Setup + Storage State
+name: Practice Auth Setup + e2e Tests
 on:
   push:
     branches: [ main, master ]
@@ -6,12 +6,12 @@ on:
     branches: [ main, master ]
 jobs:
   test:
-    timeout-minutes: 60
+    timeout-minutes: 60_000
     runs-on: ubuntu-latest
     env:
       SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
       SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
-      SAUCEDEMO_URL: ${{ secrets.SAUCEDEMO_URL }}
+ 
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx run test
+      run: npx playwright test
     - name: Upload html report
       if: always()
       uses: actions/upload-artifact@v4
