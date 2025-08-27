@@ -1,53 +1,40 @@
 {
-  "name": "saucedemo-playwright",
+  "name": "playwright-auth-setup",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
-    "api-test": "npx playwright test tests/api.spec.ts",
-    "api-test-project": "npx playwright test tests/api.spec.ts --project=api",
-    "auth-setup": "npx playwright test tests/saucedemo/auth.setup.ts --project=setup",
-    "auth-test": "npx playwright test tests/saucedemo/auth.setup.ts",
-    "e2e-test": "npx playwright test tests/saucedemo/e2e.spec.ts --project=chromium",
-    "e2e-test-project": "npx playwright test tests/saucedemo/e2e.spec.ts --project e2e",
-    "codegen-automation": "npx playwright codegen https://www.automationexercise.com/",
-    "codegen-saucedemo": "npx playwright codegen https://www.saucedemo.com/",
-    "login-test": "npx playwright test tests/login.spec.ts",
-    "login-test-headless": "npx playwright test tests/login.spec.ts --headed",
-    "login-test-trace": "npx playwright test tests/login.spec.ts --trace on",
-    "report": "npx playwright show-report",
+    "api-test": "npx playwright test user.api.spec.ts",
+    "auth-setup": "npx playwright test auth.setup.ts --project setup",
+    "e2e-test": "npx playwright test e2e.spec.ts --project e2e",
+    "e2e-test-ui": "npx playwright test e2e.spec.ts --project e2e --ui",
+    "e2e-test-trace": "npx playwright test e2e.spec.ts --project e2e --trace on",
     "test": "npx playwright test",
-    "test-headless-chromium": "npx playwright test --headed --browser=chromium",
-    "test-trace": "npx playwright test --trace on",
-    "visual-test-snapshots": "npx playwright test tests/toHaveScreenshot.spec.ts --update-snapshots"
+    "test-headed": "npx playwright test --headed",
+    "test-ui": "npx playwright test --ui",
+    "test-trace": "npx playwright test --trace on"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mgc1282/cbtaph-playwright-practice.git"
+    "url": "git+https://github.com/mgc1282/Playwright-Practice.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/mgc1282/cbtaph-playwright-practice/issues"
+    "url": "https://github.com/mgc1282/Playwright-Practice/issues"
   },
-  "homepage": "https://github.com/mgc1282/cbtaph-playwright-practice#readme",
+  "homepage": "https://github.com/mgc1282/Playwright-Practice#readme",
   "devDependencies": {
-    "@playwright/test": "^1.55.0",
-    "@types/dotenv": "^6.1.1",
-    "@types/node": "^24.2.1",
-    "dotenv": "^17.2.1"
+    "@playwright/test": "^1.53.2",
+    "@types/node": "^24.2.1"
   },
   "directories": {
     "test": "tests"
   },
   "dependencies": {
-    "chrome-launcher": "^1.2.0",
-    "js-yaml": "^4.1.0",
-    "lighthouse": "^12.8.1",
-    "playwright": "^1.54.2",
-    "playwright-core": "^1.54.2",
-    "undici-types": "^7.10.0"
+    "dotenv": "^17.2.1",
+    "playwright": "^1.53.2",
+    "playwright-core": "^1.53.2",
+    "undici-types": "^7.8.0"
   }
 }
