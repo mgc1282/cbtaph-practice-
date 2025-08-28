@@ -41,7 +41,8 @@ export default defineConfig({
   // Uses the HTML reporter for test results.
 
   use: {
-    baseURL: 'https://www.saucedemo.com/',
+    baseURL: 'http://localhost:3000/api/users/',
+    // baseURL: 'https://www.saucedemo.com/',
     // Sets the base URL for page.goto('/') and similar actions.
 
     trace: 'on-first-retry',
@@ -60,6 +61,16 @@ export default defineConfig({
     {
       name: "e2e",
       dependencies: ["setup"],
+      use: {
+        storageState: STORAGE_STATE,
+        ...devices["Desktop Chrome"],
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
+      },
+    },
+    {
+      name: "api",
       use: {
         storageState: STORAGE_STATE,
         ...devices["Desktop Chrome"],

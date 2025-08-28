@@ -1,9 +1,9 @@
 {
-  "name": "playwright-auth-setup",
+  "name": "playwright-practice",
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
-    "api-test": "npx playwright test user.api.spec.ts",
+    "api-test": "npx playwright test user.api.spec.ts --project api",
     "auth-setup": "npx playwright test auth.setup.ts --project setup",
     "e2e-test": "npx playwright test e2e.spec.ts --project e2e",
     "e2e-test-ui": "npx playwright test e2e.spec.ts --project e2e --ui",
@@ -13,7 +13,6 @@
     "test-headed": "npx playwright test --headed",
     "test-ui": "npx playwright test --ui",
     "test-trace": "npx playwright test --trace on"
-
   },
   "repository": {
     "type": "git",
@@ -35,6 +34,7 @@
   },
   "dependencies": {
     "dotenv": "^17.2.1",
+    "express": "^5.1.0",
     "playwright": "^1.53.2",
     "playwright-core": "^1.53.2",
     "undici-types": "^7.8.0"

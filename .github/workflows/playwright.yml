@@ -1,4 +1,4 @@
-name: Playwright Tests POM and Fixtures
+name: Playwright Tests API and Plugin
 # Names this workflow for easy identification in GitHub Actions.
 
 on:
@@ -31,16 +31,16 @@ jobs:
       run: npx playwright install --with-deps
       # Installs Playwright browsers and required dependencies.
 
-    - name: Create .env file
-      run: |
-          echo "SAUCE_BASE_URL=https://www.saucedemo.com" >> .env
-          echo "SAUCE_USERNAME=${{ secrets.SAUCE_USERNAME }}" >> .env
-          echo "SAUCE_PASSWORD=${{ secrets.SAUCE_PASSWORD }}" >> .env
+    # - name: Create .env file
+    #   run: |
+    #       echo "SAUCE_BASE_URL=https://www.saucedemo.com" >> .env
+    #       echo "SAUCE_USERNAME=${{ secrets.SAUCE_USERNAME }}" >> .env
+    #       echo "SAUCE_PASSWORD=${{ secrets.SAUCE_PASSWORD }}" >> .env
       # Creates a .env file with base URL and credentials from GitHub secrets.
 
     - name: Run Playwright tests
-      run: npm run auth-setup
-      # Runs your Playwright authentication setup script (as defined in package.json).
+      run: npm run api-test
+      # Runs your Playwright API tests (as defined in package.json).
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
