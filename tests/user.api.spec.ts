@@ -13,7 +13,7 @@ test.describe('User API Tests', () => {
         const newUser = {
             name: 'mariannetest ',
             email: 'test@example.com',
-            password: 'password123'
+            password: 'password789'
         };
         // Creates a new user object to send in the request.
 
