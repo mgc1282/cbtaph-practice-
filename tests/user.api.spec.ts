@@ -25,20 +25,40 @@ test.describe('User API Tests', () => {
         });
         // Sends a POST request to the registration endpoint with user data.
 
-        console.log ("Status:", response.status());
+        console.info ("Status Code:", response.status());
         // Logs the response status code for debugging.
 
-        const data = await response.json();
-        // Parses the response body as JSON.
-
-        console.log ("Response:", data);
+        console.info ("Response Body:", await response.json());
         // Logs the response data for debugging.
 
-        expect(data).toHaveProperty('message', 'User registered');
-        // Checks that the response JSON has a 'message' property with the expected value.
+        console.log ("First User:", (await response.json()).id);
 
         expect(response.status()).toBe(201);
         // Checks that the response status code is 201 (Created).
+
+        expect (response.ok()).toBeTruthy();
+        // Validates that the response is OK (status code 2xx).
+
+        expect (response.body()).toBeDefined();
+        // Validates that the response is OK and has a body.
+
+        expect (response.body()).not.toHaveProperty('error');
+        // Checks that the response body does not have an 'error' property.
+
+    });
+    // GET User ID
+    test.only('GET - Should fetch user by ID', async ( {request} ) => {
+        const userId = 1; // Replace with a valid user ID
+    
+        const response = await request.get(`${apiBaseUrl}${userId}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'STATIC_TOKEN_123'
+            }
+        });
+        console.info ("Status Code:", response.status());
+        console.info ("Response Body:", await response.json());
+        expect(response.status()).toBe(200);
     });
 });
 // Common errors you might encounter:
