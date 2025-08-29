@@ -1,19 +1,34 @@
-const express = require('express');  // This imports the Express library.  Common error: "Cannot find module 'express'" means you need to run npm install express.
+const express = require('express');  
+// Imports the Express library so you can create a web server.
 
-// This creates an Express application.
-const app = express();
+const app = express();  
+// Creates an Express application (your server).
 
-// This lets your server understand JSON data sent in requests. Common error: If you forget this, req.body will be undefined for JSON requests.
-app.use(express.json());
+app.use(express.json());  
+// Allows your server to read JSON data sent in requests (like from your test).
 
-// Example user registration endpoint
-app.post('/api/users/register', (req, res) => {    //This sets up a POST endpoint for user registration.
-  // You can add logic to save the user here
-  res.status(201).json({ message: 'User registered successfully!' });
+app.post('/api/users/register', (req, res) => {  
+// Sets up a POST endpoint at /api/users/register for user registration.
+
+  const user = {
+    id: 1,  
+    name: req.body.name,
+    email: req.body.email,
+  }
+  // Creates a user object from the request data. (You could save this to a database.)
+
+  res.status(201).json({ 
+    message: 'User registered', 
+    user: user 
+  });
+  // Sends a response with status 201 and a message. (Currently, it does NOT send back the user info.)
 });
 
-app.listen(3000, () => {       //This starts the server on port 3000.
+app.listen(3000, () => {  
+// Starts the server and listens for requests on port 3000.
+
   console.log('Server running on http://localhost:3000');
+  // Prints a message to the console when the server starts.
 });
 
 // Common errors:

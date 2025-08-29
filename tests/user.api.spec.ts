@@ -1,4 +1,4 @@
-import { test, request, expect } from '@playwright/test';
+import {test, request, expect} from '@playwright/test';
 // Imports Playwright's testing functions for API testing.
 
 test.describe('User API Tests', () => {
@@ -7,7 +7,7 @@ test.describe('User API Tests', () => {
     const apiBaseUrl = 'http://localhost:3000/api/users/';
     // Sets the base URL for user API endpoints.
 
-    test('POST - Should register a new user', async ({ request }) => {
+    test ('POST - Should register a new user', async ( {request} ) => {
         // Defines a test for registering a new user.
 
         const newUser = {
@@ -25,23 +25,20 @@ test.describe('User API Tests', () => {
         });
         // Sends a POST request to the registration endpoint with user data.
 
-        console.log("Status Code:", response.status());
-        // Logs the HTTP status code (like 201 for success) to help you debug if something goes wrong.
+        console.log ("Status:", response.status());
+        // Logs the response status code for debugging.
 
-        // Get the response data
         const data = await response.json();
+        // Parses the response body as JSON.
 
-        console.log("Response Body:", data);
-        // Logs the actual response data from the server, so you can see what the API returned.
+        console.log ("Response:", data);
+        // Logs the response data for debugging.
+
+        expect(data).toHaveProperty('message', 'User registered');
+        // Checks that the response JSON has a 'message' property with the expected value.
 
         expect(response.status()).toBe(201);
-        // Checks that the server responded with status 201 (Created), which means the user was registered successfully.
-
-        expect(response.ok()).toBeTruthy();
-        // Checks that the response is "OK" (status code is in the 200–299 range). This is a quick way to confirm the request succeeded.
-
-        expect(response.body()).toBeDefined();
-        // Checks that the response has a body (some data was returned). However, in Playwright, it's better to use `await response.json()` to get the actual data.
+        // Checks that the response status code is 201 (Created).
     });
 });
 // Common errors you might encounter:

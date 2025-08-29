@@ -2,10 +2,11 @@ name: Playwright Tests API and Plugin
 # Names this workflow for easy identification in GitHub Actions.
 
 on: workflow_dispatch
-  # push:
-  #   branches: [ main, master ]
-  # pull_request:
-  #   branches: [ main, master ]
+# on:
+#   push:
+#     branches: [ main, master ]
+#   pull_request:
+#     branches: [ main, master ]
 # Triggers the workflow on pushes and pull requests to the main or master branches.
 
 jobs:
