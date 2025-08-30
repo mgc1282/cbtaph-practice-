@@ -28,11 +28,19 @@ jobs:
       run: npm ci
       # Installs npm dependencies using a clean install.
 
-    - name: Start backend server
+    - name: Start API server
       run: npm run start &
 
-    - name: wait for the backend
-      run: npx wait-on tcp:3000
+    - name: Wait for server to be ready
+      run: |
+        for i in {1..30}; do
+          if curl -s http://localhost:3000/health | grep -q '"status":"ok"'; then
+            echo "API server is ready"
+            break
+          fi
+          echo "Waiting for API server..."
+          sleep 1
+        done
 
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
