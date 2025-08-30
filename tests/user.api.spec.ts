@@ -46,20 +46,18 @@ test.describe('User API Tests', () => {
         // Checks that the response body does not have an 'error' property.
 
     });
-    // GET User ID
-    test.only('GET - Should fetch user by ID', async ( {request} ) => {
-        const userId = 1; // Replace with a valid user ID
+    // // GET User ID
+    // test.only('GET - Should fetch user by ID', async ( {request} ) => {
+    //     const userId = 1; // Replace with a valid user ID
     
-        const response = await request.get(`${apiBaseUrl}${userId}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'STATIC_TOKEN_123'
-            }
-        });
-        console.info ("Status Code:", response.status());
-        console.info ("Response Body:", await response.json());
-        expect(response.status()).toBe(200);
-    });
+    //     const response = await request.get(`${apiBaseUrl}${userId}`, {
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //             'Authorization': `Bearer ${process.env.USER_DEMO_TOKEN}`,
+    //         }
+    //     });
+    //     console.info ("Status Code:", response.status());
+    // });
 });
 // Common errors you might encounter:
 

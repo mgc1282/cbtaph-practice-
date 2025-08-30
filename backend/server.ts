@@ -7,22 +7,19 @@ const app = express();
 app.use(express.json());  
 // Allows your server to read JSON data sent in requests (like from your test).
 
-app.post('/api/users/register', (req, res) => {  
-// Sets up a POST endpoint at /api/users/register for user registration.
+app.get('/api/users/:id', (req, res) => {  
+// Sets up a GET endpoint at /api/users/id for fetching user by ID.
 
   const user = {
-    id: 1,  
-    name: req.body.name,
-    email: req.body.email,
+    id: req.params.id,
+    name: 'Sample User',
+    email: 'sample@example.com',
   }
   // Creates a user object from the request data. (You could save this to a database.)
 
-  res.status(201).json({ 
-    message: 'User registered', 
-    user: user 
+  res.status(200).json({ user });
   });
-  // Sends a response with status 201 and a message. (Currently, it does NOT send back the user info.)
-});
+  // Sends a response with status 200 and the user info.
 
 app.listen(3000, () => {  
 // Starts the server and listens for requests on port 3000.
