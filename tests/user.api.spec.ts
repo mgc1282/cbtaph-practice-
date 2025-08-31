@@ -1,88 +1,80 @@
-import { test, request, expect } from '@playwright/test';
-// Imports Playwright's testing functions for API testing.
+import { test, expect } from '@playwright/test';
+// Imports Playwright's test and assertion functions.
+
+import { registerRandomUser } from '../shared/apiUtils';
+// Imports a helper function to register a random user.
 
 test.describe('User API Tests', () => {
-    // Groups related API tests together.
+    // Groups all user-related API tests together.
 
     const apiBaseUrl = 'http://localhost:3000/api/users';
     // Sets the base URL for user API endpoints.
 
     test('POST - Should register a new user', async ({ request }) => {
         // Defines a test for registering a new user.
-        const randomEmail = 'testuser' + Math.floor(Math.random() * 10000) + Date.now() + '@email.com';
-        const newUser = {
-            name: 'mariannetest ',
-            email: randomEmail,
-            password: process.env.SAUCE_PASSWORD
-        };
-        // Creates a new user object to send in the request.
 
-        const response = await request.post(`${apiBaseUrl}/register`, {
-            data: newUser,
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-        // Sends a POST request to the registration endpoint with user data.
+        const { response, newUser } = await registerRandomUser(request, apiBaseUrl);
+        // Calls the helper to register a user and gets the response and user data.
 
         console.info("Status Code:", response.status());
-        // Logs the response status code for debugging.
+        // Prints the response status code to the console.
 
         console.info("Response Body:", await response.json());
-        // Logs the response data for debugging.
+        // Prints the response data to the console.
+
+        console.info("New User Email:", newUser.email);
+        // Prints the email of the newly registered user.
 
         expect(response.status()).toBe(201);
-        // Checks that the response status code is 201 (Created).
+        // Asserts that the response status code is 201 (Created).
 
         expect(response.ok()).toBeTruthy();
-        // Validates that the response is OK (status code 2xx).
+        // Asserts that the response status is in the 2xx range.
 
         expect(response.body()).toBeDefined();
-        // Validates that the response is OK and has a body.
+        // Checks that the response has a body (not recommended in Playwright, use await response.json()).
 
         expect(response.body()).not.toHaveProperty('error');
-        // Checks that the response body does not have an 'error' property.
-
+        // Checks that the response body does not contain an 'error' property.
     });
-    // GET User ID
-     test('GET - Should fetch user by ID', async ({ request }) => {
-        // Defines a test that only runs this GET user by ID test.
+
+    test('GET - Should fetch user by ID', async ({ request }) => {
+        // Defines a test for fetching a user by ID.
 
         const userId = 1;
-        // Sets the user ID to fetch (can be any value, here it's 1).
+        // Sets the user ID to fetch.
 
         const response = await request.get(`${apiBaseUrl}/${userId}`, {
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${process.env.USERO_DEMO_TOKEN}`
+                'Authorization': `Bearer ${process.env.USER_DEMO_TOKEN}`
             }
         });
-       // Sends a GET request to http://localhost:3000/api/users/1 with headers.
-        // 'Content-Type' is set to 'application/json'.
-        // 'Authorization' uses a token from environment variables (if needed).
+        // Sends a GET request to fetch the user, with headers for content type and authorization.
 
         console.info("Status Code:", response.status());
-        // Logs the HTTP status code of the response to the console.
+        // Prints the response status code to the console.
 
         console.info("Response Body:", await response.json());
+        // Prints the response data to the console.
 
         expect(response.status()).toBe(200);
         // Asserts that the response status code is 200 (OK).
 
         expect(response.ok()).toBeTruthy();
-        // Validates that the response is OK (status code 2xx).
+        // Asserts that the response status is in the 2xx range.
 
         expect(response.body()).toBeDefined();
-        // Validates that the response has a body.
-
+        // Checks that the response has a body (not recommended in Playwright, use await response.json()).
     });
 });
-// Common errors you might encounter:
 
-// If the server is not running, you’ll get a connection error.
-// If the endpoint URL is wrong, you’ll get a 404 error.
-// If the server doesn’t return the expected JSON, the property check will fail.
-// If the server returns a different status code, the status check will fail.
-// If you use the wrong property name (e.g., name instead of username), the server may not accept the request.
+// Common errors you might encounter:
+// - Server not running: connection error.
+// - Wrong endpoint URL: 404 error.
+// - Unexpected JSON: property check fails.
+// - Wrong status code: status check fails.
+// - Wrong property name: server may reject the request.
+
 // Tip:
-// Always check your server logs and the console output for clues if something fails!                                         
+// Always check your server logs and console output for debugging!

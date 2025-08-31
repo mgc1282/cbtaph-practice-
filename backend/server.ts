@@ -30,6 +30,11 @@ app.get('/api/users/:id', (req, res) => {
   res.status(200).json({ user: user });
 });
 
+app.get('/health', (req, res) => {
+  res.json({ status: "ok" });
+});
+// Health check endpoint
+
 app.listen(3000, () => {
   // Starts the server and listens for requests on port 3000.
 
