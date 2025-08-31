@@ -29,11 +29,16 @@ jobs:
       # Installs npm dependencies using a clean install.
 
     - name: Start API server
-      run: npm run start &
+      run: node backend/server.js &
+
+    - name: start server
+      run: |
+        nohup node src/server.js &
+        sleep 5  # Wait for server to start
 
     - name: Wait for server to be ready
       run: |
-        for i in {1..30}; do
+        for i in {1..60}; do
           if curl -s http://localhost:3000/health | grep -q '"status":"ok"'; then
             echo "API server is ready"
             break
@@ -64,4 +69,4 @@ jobs:
         path: playwright-report/
         retention-days: 30
       # Uploads the Playwright HTML report as an artifact for later review, keeping it for 30 days.
-      
+      # The 'if' condition ensures that the artifact is uploaded only if the job was not cancelled.

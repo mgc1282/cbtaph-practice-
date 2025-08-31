@@ -13,7 +13,6 @@ app.post('/api/users/register', (req, res) => {
     id: Date.now(),
     name: req.body.name,
     email: req.body.email,
-
     // Don't include the password in the response
   };
 
@@ -40,7 +39,9 @@ app.listen(3000, () => {
 
   console.log('Server running on http://localhost:3000');
   // Prints a message to the console when the server starts.
+
 });
+module.exports = app;
 
 // Common errors:
 // If you use a different URL in your test, you’ll get a 404 error.
