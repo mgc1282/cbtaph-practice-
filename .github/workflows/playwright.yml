@@ -1,5 +1,4 @@
 name: Playwright Tests API and Plugin
-# Names this workflow for easy identification in GitHub Actions.
 
 # on: workflow_dispatch
 on:
@@ -7,26 +6,21 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-# Triggers the workflow on pushes and pull requests to the main or master branches.
 
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    # Defines a job named 'test' that runs on the latest Ubuntu runner with a 60-minute timeout.
 
     steps:
     - uses: actions/checkout@v4
-      # Checks out your repository code.
 
     - uses: actions/setup-node@v4
       with:
         node-version: lts/*
-      # Sets up Node.js using the latest LTS version.
 
     - name: Install dependencies
       run: npm ci
-      # Installs npm dependencies using a clean install.
 
     - name: Start API server
       run: node backend/server.js &
@@ -49,18 +43,16 @@ jobs:
 
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-      # Installs Playwright browsers and required dependencies.
+
 
     # - name: Create .env file
     #   run: |
     #       echo "SAUCE_BASE_URL=https://www.saucedemo.com" >> .env
     #       echo "SAUCE_USERNAME=${{ secrets.SAUCE_USERNAME }}" >> .env
     #       echo "SAUCE_PASSWORD=${{ secrets.SAUCE_PASSWORD }}" >> .env
-      # Creates a .env file with base URL and credentials from GitHub secrets.
 
     - name: Run Playwright tests
       run: npm run api-test
-      # Runs your Playwright API tests (as defined in package.json).
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
@@ -68,5 +60,3 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
-      # Uploads the Playwright HTML report as an artifact for later review, keeping it for 30 days.
-      # The 'if' condition ensures that the artifact is uploaded only if the job was not cancelled.

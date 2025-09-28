@@ -10,6 +10,8 @@
     "e2e-test-ui": "npx playwright test e2e.spec.ts --project e2e --ui",
     "e2e-test-trace": "npx playwright test e2e.spec.ts --project e2e --trace on",
     "login-test": "npx playwright test loginTest.spec.ts",
+    "pw-plugin-api-test": "npx playwright test pw-plugin-api.spec.ts --project api",
+    "lighthouse": "npx playwright test performance.spec.ts --project chromium",
     "test": "npx playwright test",
     "test-headed": "npx playwright test --headed",
     "test-ui": "npx playwright test --ui",
@@ -36,10 +38,14 @@
     "test": "tests"
   },
   "dependencies": {
+    "chrome-launcher": "^1.2.1",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "js-yaml": "^4.1.0",
+    "lighthouse": "^12.8.2",
     "playwright": "^1.53.2",
     "playwright-core": "^1.53.2",
+    "pw-api-plugin": "^2.1.0",
     "undici-types": "^7.8.0"
   }
 }

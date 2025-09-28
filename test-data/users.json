@@ -1,0 +1,95 @@
+{
+  "users": [
+  {
+    "firstName": "Marianne",
+    "lastName": "C",
+    "username": "MCTest",
+    "email": "cecilio0812@test.com",
+    "password": "ValidPass"
+  }
+  ],
+  "registrationCases": [
+    {
+      "case": "password too short",
+      "username": "shortpass",
+      "email": "shortpass@email.com",
+      "password": "12345",
+      "expectedError": "Your password must contain 8 or more characters"
+    },
+    {
+      "case": "sequential password1",
+      "username": "sequentialUser01",
+      "email": "sequentialUser@email.com",
+      "password": "12345678",
+      "expectedError": "This password has been found as part of a breach and can not be used, please try another password instead"
+    },
+    {
+      "case": "sequential password2",
+      "username": "sequentialUser02",
+      "email": "sequentialUser02@email.com",
+      "password": "Pass1234",
+      "expectedError": "This password has been found as part of a breach and can not be used, please try another password instead"
+    },
+    {
+      "case": "repeating digits1",
+      "username": "repeatuser",
+      "email": "repeatuser@email.com",
+      "password": "11111111",
+      "expectedError": "This password has been found as part of a breach and can not be used, please try another password instead"
+    },
+    {
+      "case": "repeating digits2",
+      "username": "repeatuser02",
+      "email": "repeatuser02@email.com",
+      "password": "11122233",
+      "expectedError": "This password has been found as part of a breach and can not be used, please try another password instead"
+    },
+    {
+      "case": "username taken",
+      "username": "testuser",
+      "email": "newemail@email.com",
+      "password": "ValidPassword123!",
+      "expectedError": "That username is taken. Please try another."
+    },
+    {
+      "case": "email taken",
+      "username": "newuser",
+      "email": "testuser@email.com",
+      "password": "ValidPassword123!",
+      "expectedError": "That email is taken. Please try another."
+    }
+  ],
+  "loginCases": [
+    {
+      "case": "successful login with email",
+      "email": "testuser@email.com",
+      "password": "ValidPassword123!",
+      "expectDashboard": true
+    },
+    {
+      "case": "successful login with username",
+      "username": "testuser",
+      "password": "ValidPassword123!",
+      "expectDashboard": true
+    },
+    {
+      "case": "invalid password",
+      "username": "testuser",
+      "password": "WrongPassword",
+      "expectedError": "Password is incorrect"
+    }
+  ],
+  "dashboardUpdate": [
+    {
+      "case": "change profile name",
+      "firstName": "NewFirst",
+      "lastName": "NewLast",
+      "expectedSuccess": "Profile Updated"
+    },
+    {
+      "case": "change username",
+      "username": "newusername",
+      "expectedSuccess": "Username Updated"
+    }
+  ]
+}
